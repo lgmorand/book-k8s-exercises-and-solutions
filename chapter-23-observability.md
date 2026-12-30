@@ -13,7 +13,7 @@ helm repo add prometheus-community https://prometheus-community.github.io/helm-c
 helm repo update
 
 helm install monitoring prometheus-community/kube-prometheus-stack \
-  --version 77.6.0 \
+  --version 96.13.1 \
   --namespace monitoring --create-namespace \
   --set grafana.adminPassword=changeme --wait --timeout 10m
 
@@ -35,7 +35,7 @@ The Metrics Server is a lightweight aggregator that collects recent CPU and memo
 
 ```bash
 # Run this installation branch only if Metrics Server is absent from the disposable cluster.
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.8.0/components.yaml
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.2/components.yaml
 
 # Only in disposable kind: bypass kubelet serving-cert validation.
 kubectl patch deployment metrics-server -n kube-system --type=json \
@@ -48,7 +48,7 @@ kubectl top nodes
 kubectl top pods -A --sort-by=cpu
 ```
 
-Metrics Server 0.8.0 requires Kubernetes 1.31+, the aggregation layer, kubelet webhook authentication/authorisation and network access to kubelets. On production clusters fix kubelet certificate trust instead of disabling validation. Do not patch an existing shared Metrics Server. `top` shows recent usage, not historical peaks or an integrated comparison with requests/limits.
+Metrics Server 0.9.2 requires Kubernetes 1.34+, the aggregation layer, kubelet webhook authentication/authorisation and network access to kubelets. On production clusters fix kubelet certificate trust instead of disabling validation. Do not patch an existing shared Metrics Server. `top` shows recent usage, not historical peaks or an integrated comparison with requests/limits.
 
 > **Why it works**: the Metrics Server scrapes the `/metrics/resource` endpoint of every kubelet and serves the aggregated data through the `metrics.k8s.io` API. `kubectl top` is a thin client over that API, so once the first scrape completes you get live CPU and memory numbers per node and Pod-without the overhead of a full Prometheus deployment. The same pipeline feeds the Horizontal Pod Autoscaler.
 
@@ -74,4 +74,4 @@ helm uninstall monitoring -n monitoring
 # Do not delete a shared namespace or unrelated CRDs/PVCs.
 ```
 
-Stop any port-forward first. If you installed Metrics Server only for this lab and nothing else depends on it, delete resources using its v0.8.0 install manifest. Inspect named retained PVCs and their reclaim policies before destroying data.
+Stop any port-forward first. If you installed Metrics Server only for this lab and nothing else depends on it, delete resources using its v0.9.2 install manifest. Inspect named retained PVCs and their reclaim policies before destroying data.

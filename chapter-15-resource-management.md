@@ -2,7 +2,7 @@
 
 These exercises mirror the ones at the end of the Resource Management chapter. Each exercise restates the task, then provides a complete **Solution** you can compare against. You need a working cluster (kind, minikube, or Docker Desktop) with `kubectl` configured. Exercises that read live consumption with `kubectl top` require the **Metrics Server** to be installed (`kubectl top nodes` should return values, not an error).
 
-Use Bash and `default` in a disposable cluster with no conflicting names. The pinned Metrics Server prerequisite (book, Chapter 10) uses v0.8.0 on Kubernetes 1.31+; the VPA installation (book, Chapter 15) uses VPA 1.8.1. Do not run artificial CPU/OOM loads on shared production nodes. Outputs are illustrative.
+Use Bash and `default` in a disposable cluster with no conflicting names. The pinned Metrics Server prerequisite (book, Chapter 10) uses v0.9.2 on Kubernetes 1.34+; the VPA installation (book, Chapter 15) uses VPA 1.8.1. Do not run artificial CPU/OOM loads on shared production nodes. Outputs are illustrative.
 
 ## Exercise 1 – Compare requests vs limits behaviour
 

@@ -1,6 +1,6 @@
 # Exercises: Ingress
 
-These cumulative exercises use a dedicated **kind** cluster, Bash, Helm 3 syntax, OpenSSL 1.1.1+, and host curl. Traefik v3.7.17 / chart 42.3.1 requires Kubernetes 1.30+. ingress-nginx is retired after March 2026; do not install it for this lab. Outputs are illustrative.
+These cumulative exercises use a dedicated **kind** cluster, Bash, Helm 3 syntax, OpenSSL 1.1.1+, and host curl. Traefik v3.8.3 / chart 43.4.0 requires Kubernetes 1.30+. ingress-nginx is retired after March 2026; do not install it for this lab. Outputs are illustrative.
 
 ## Exercise 1 – Install Traefik in a dedicated kind cluster
 
@@ -14,7 +14,7 @@ kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
   - role: control-plane
-    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+    image: kindest/node:v1.37.0
     extraPortMappings:
       - containerPort: 30080
         hostPort: 8080
@@ -29,7 +29,7 @@ nodes:
 ```yaml
 # traefik-values.yaml
 image:
-  tag: v3.7.17
+  tag: v3.8.3
 ingressClass:
   enabled: true
   name: traefik
@@ -56,7 +56,7 @@ kind create cluster --name ingress-lab --config kind-ingress.yaml
 kubectl config use-context kind-ingress-lab
 helm repo add traefik https://traefik.github.io/charts
 helm repo update
-helm upgrade --install traefik traefik/traefik --version 42.3.1 \
+helm upgrade --install traefik traefik/traefik --version 43.4.0 \
   --namespace traefik --create-namespace -f traefik-values.yaml \
   --wait --timeout 5m
 kubectl rollout status deployment/traefik -n traefik
@@ -68,7 +68,7 @@ kubectl get ingressclass traefik
 
 Traffic follows host loopback 8080/8443 → kind node 30080/30443 → controller Service → Traefik → backend. No hostNetwork, node labels, cloud load balancer, or privileged host port is required. A blank Ingress `ADDRESS` in this NodePort lab does not itself indicate a routing failure.
 
-## Exercise 2 – Create a basic Ingress
+## Exercise 2 – Deploy two backend applications
 
 Deploy frontend `nginx:1.30.6` behind `frontend-svc:80` and the multi-architecture image `hashicorp/http-echo:1.0.0` behind `api-svc:80` targeting 5678.
 
