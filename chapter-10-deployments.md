@@ -234,7 +234,7 @@ nodes:
 Create the cluster only if the name is unused. If creation fails, stop and investigate rather than continuing against another cluster.
 
 ```bash
-kind create cluster --name pdb-lab --config pdb-kind.yaml --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+kind create cluster --name pdb-lab --config pdb-kind.yaml --image kindest/node:v1.37.0
 kubectl --context kind-pdb-lab get nodes
 ```
 

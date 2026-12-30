@@ -9,7 +9,7 @@ Install [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation), cr
 ### Solution
 
 ```bash
-kind create cluster --name my-first-cluster --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+kind create cluster --name my-first-cluster --image kindest/node:v1.37.0
 
 kubectl cluster-info --context kind-my-first-cluster
 kubectl wait --for=condition=Ready nodes --all --timeout=120s

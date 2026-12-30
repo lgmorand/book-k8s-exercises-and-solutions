@@ -11,7 +11,7 @@ Install `kubectl` for your operating system. If you do not already have a cluste
 ```bash
 # Reuse the disposable cluster from the previous lab if it still exists.
 # Otherwise create a new one:
-# kind create cluster --name interact-lab --image kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+# kind create cluster --name interact-lab --image kindest/node:v1.37.0
 
 kubectl version
 kubectl cluster-info
