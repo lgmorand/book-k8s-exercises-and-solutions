@@ -4,7 +4,7 @@ These solutions form a cumulative lab in `packet-lab`. Use Bash. Core manifests 
 
 ## Exercise 1 – Trace Service routing from client to backend
 
-Deploy a two-Pod test setup and a ClusterIP Service. Verify the routing pieces with `kubectl get pods -o wide`, `kubectl get svc`, and `kubectl get endpoints`. Then run `curl` from a client Pod to the Service and observe endpoint selection by repeating requests.
+Deploy a two-Pod test setup and a ClusterIP Service. Verify the routing pieces with `kubectl get pods -o wide`, `kubectl get svc`, and `kubectl get endpointslices`. Then run `curl` from a client Pod to the Service and observe endpoint selection by repeating requests.
 
 ### Solution
 

@@ -51,12 +51,12 @@ kubectl apply -f app-with-service.yaml
 kubectl rollout status deployment/backend
 kubectl get pods,svc
 kubectl describe service backend-svc
-kubectl get endpoints backend-svc
+kubectl get endpointslices -l kubernetes.io/service-name=backend-svc
 ```
 
-> **Expected result**: the Endpoints list shows 2 Pod IPs.
+> **Expected result**: the EndpointSlice lists 2 Pod IPs.
 
-The Service selects ready Pods by `app: backend` in its own namespace. The control plane updates backend addresses asynchronously; repeat the query if it still shows an intermediate state. Prefer `kubectl get endpointslices -l kubernetes.io/service-name=backend-svc`; the legacy Endpoints API is deprecated starting in Kubernetes 1.33.
+The Service selects ready Pods by `app: backend` in its own namespace. The control plane updates backend addresses asynchronously; repeat the query if it still shows an intermediate state. The legacy `kubectl get endpoints backend-svc` still works, but the Endpoints API is deprecated starting in Kubernetes 1.33 and kubectl prints a warning.
 
 ## Exercise 2 – Test service discovery from inside the cluster
 
@@ -82,7 +82,7 @@ Normal ClusterIP Services resolve to their virtual IP. Inside the same namespace
 
 ## Exercise 3 – Observe endpoint updates
 
-Scale the `backend` Deployment down to 1 replica and back up to 3, watching the Endpoints object track the change each time.
+Scale the `backend` Deployment down to 1 replica and back up to 3, watching the EndpointSlice track the change each time.
 
 ### Solution
 
@@ -98,7 +98,7 @@ kubectl get endpointslices -l kubernetes.io/service-name=backend-svc
 
 > **Expected result**: after readiness and asynchronous endpoint reconciliation, EndpointSlices contain one ready address, then three; repeat queries rather than requiring the first query to show the final state.
 
-The Endpoints object is the live link between the Service and its Pods. As the Deployment adds or removes Pods, the Endpoints controller updates the list in real time, which is how the Service load-balances over a constantly changing set of backends without consumers ever needing to know individual Pod IPs.
+The EndpointSlice is the live link between the Service and its Pods. As the Deployment adds or removes Pods, the EndpointSlice controller updates the list in real time, which is how the Service load-balances over a constantly changing set of backends without consumers ever needing to know individual Pod IPs.
 
 ## Exercise 4 – Create a NodePort Service
 
